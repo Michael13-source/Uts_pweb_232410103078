@@ -1,42 +1,35 @@
 @extends('layouts.app')
 
-@section('title', 'Pengelolaan Data')
+@section('title', 'Daftar Produk')
 
 @section('content')
-    <h1>Pengelolaan Data Produk</h1>
-    <p>Berikut adalah daftar data yang diambil dari controller.</p>
+    <h1 class="mb-4">Rekomendasi Produk Untukmu</h1>
+    
+    <div class="row row-cols-1 row-cols-sm-2 row-cols-md-4 g-3">
+        
+        @forelse($list_produk as $produk)
+            <div class="col">
+                <div class="card card-product h-100">
+                    <img src="{{ $produk['img'] }}" class="card-product-img" alt="{{ $produk['nama'] }}">
+                    <div class="card-body d-flex flex-column">
+                        <h5 class="card-product-title">{{ $produk['nama'] }}</h5>
+                        <div class="mt-auto">
+                            <p class="card-product-price mb-1">
+                                Rp {{ number_format($produk['harga'], 0, ',', '.') }}
+                            </p>
+                            <small class="card-product-sold">{{ $produk['terjual'] }} terjual</small>
+                            <small class="card-product-sold d-block">{{ $produk['lokasi'] }}</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        @empty
+            <div class="col-12">
+                <div class="alert alert-warning text-center">
+                    Tidak ada produk untuk ditampilkan.
+                </div>
+            </div>
+        @endforelse
 
-    <div class="card shadow-sm">
-        <div class="card-header">
-            Daftar Produk
-        </div>
-        <div class="card-body">
-            <table class="table table-hover table-bordered">
-                <thead class="table-dark">
-                    <tr>
-                        <th>ID Produk</th>
-                        <th>Nama Produk</th>
-                        <th>Stok</th>
-                        <th>Harga</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    @forelse($list_produk as $produk)
-                        <tr>
-                            <td>{{ $produk['id'] }}</td>
-                            <td>{{ $produk['nama'] }}</td>
-                            <td>{{ $produk['stok'] }} unit</td>
-                            <td>Rp {{ number_format($produk['harga'], 0, ',', '.') }}</td>
-                        </tr>
-                    @empty
-                        <tr>
-                            <td colspan="4" class="text-center">
-                                Tidak ada data untuk ditampilkan.
-                            </td>
-                        </tr>
-                    @endforelse
-                </tbody>
-            </table>
-        </div>
     </div>
 @endsection
